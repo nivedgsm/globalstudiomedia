@@ -102,7 +102,14 @@
   .navActions a { min-height: 2.75rem; }
 }
 
-.heroStage { background: #000; }
+.heroStage {
+  background-color: #050505;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: left bottom;
+}
 
 @supports (animation-timeline: view()) and (animation-range: exit 0% exit 88%) {
   @media (prefers-reduced-motion: no-preference) {
@@ -162,7 +169,6 @@
   min-height: 100svh;
   padding: var(--frame-inset);
   color: #fff;
-  background-color: #000;
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
