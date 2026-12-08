@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import styles from "./Hero2.module.css";
 
@@ -35,6 +35,9 @@ export default function SiteNav({ current }: { current: string }) {
         <img src="/logo.webp" width={300} height={300} alt="" />
         <span><strong>Global</strong><br />Studio Media<strong>.</strong></span>
       </Link>
+      {current === "/" && (
+        <Link href="/" className={styles.heroBrand} aria-label="Global Studio Media home" onClick={closeMenu}>GSM</Link>
+      )}
       <button ref={toggle} type="button" className={styles.menuToggle} aria-expanded={open} aria-controls={`${linksId} ${actionsId}`} onClick={() => setOpen(!open)}>
         {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
@@ -48,7 +51,10 @@ export default function SiteNav({ current }: { current: string }) {
         <Link href="/contact#project-inquiry" className={styles.contact} onClick={closeMenu}>
           Get in Touch <ArrowRight size={14} aria-hidden="true" />
         </Link>
-        <a href={clientPortalUrl} className={styles.portal}>Client Portal</a>
+        <a href={clientPortalUrl} className={styles.portal} onClick={closeMenu}>
+          <span>Client Portal</span>
+          {current === "/" && <ArrowUpRight size={22} aria-hidden="true" />}
+        </a>
       </div>
     </nav>
   );

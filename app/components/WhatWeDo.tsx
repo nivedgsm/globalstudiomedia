@@ -87,20 +87,27 @@ import { useEffect, useRef, useState } from "react";
 const services = [
   {
     num: "01",
+    title: "Integrated Marketing Communication (IMC)",
+    desc: "We align brand messaging, creative work and campaign channels around one strategy, then measure performance together.",
+    tag: "Primary Service",
+    metric: "One strategy across channels",
+  },
+  {
+    num: "02",
     title: "Media Production",
     desc: "We produce video, photography, podcasts and digital content that bring brand ideas to life.",
     tag: "Production",
     metric: "Production from concept to delivery",
   },
   {
-    num: "02",
+    num: "03",
     title: "Creative Storytelling",
     desc: "We develop stories and campaign creative that help brands connect with audiences across industries.",
     tag: "Creative",
     metric: "Stories that connect",
   },
   {
-    num: "03",
+    num: "04",
     title: "Performance Marketing",
     desc: "We plan, run and measure campaigns, then use the results to improve how brands reach their audiences.",
     tag: "Marketing",
@@ -262,6 +269,7 @@ export default function WhatWeDo() {
         .wwd-item.show { opacity: 1; transform: translateX(0); }
         .wwd-item.show:nth-child(2) { transition-delay: 0.1s; }
         .wwd-item.show:nth-child(3) { transition-delay: 0.2s; }
+        .wwd-item.show:nth-child(4) { transition-delay: 0.3s; }
 
         /* active red left bar */
         .wwd-item::before {
@@ -508,11 +516,11 @@ export default function WhatWeDo() {
                 <span className="eyebrow-text">About GSM</span>
               </div>
               <h2 className="wwd-title">
-                More Than a <span>Marketing Agency</span>
+                Strategy, Creative <span>&amp; Production</span>
               </h2>
             </div>
             <p className="wwd-subtitle">
-              Global Studio Media is a media production and marketing company built to turn ideas into impact. We combine storytelling with a performance-driven approach to help brands across industries build meaningful connections.
+              Global Studio Media leads with integrated marketing communication. Our strategy, creative and production teams work from the same brief so each campaign stays consistent across channels.
             </p>
           </div>
 

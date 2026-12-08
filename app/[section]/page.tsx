@@ -8,6 +8,7 @@ import Process from "../components/Process";
 import ProjectInquiry from "../components/ProjectInquiry";
 import Services from "../components/Services";
 import SiteNav from "../components/SiteNav";
+import Testimonials from "../components/Testimonials";
 import WhatWeDo from "../components/WhatWeDo";
 import WhoItsFor from "../components/WhoItsFor";
 import WhyShortForm from "../components/WhyShortForm";
@@ -15,8 +16,8 @@ import styles from "./page.module.css";
 
 const sections = {
   services: {
-    title: "Media & Marketing Services", label: "Our Services", heading: "Media & Marketing", emphasis: "Services",
-    description: "Bring strategy, creative production, marketing and digital solutions together around your audience, business goals and budget.",
+    title: "Integrated Marketing Communication & Services", label: "Our Services", heading: "Integrated Marketing", emphasis: "Communication",
+    description: "Our primary service brings brand strategy, creative production, social media, paid campaigns and digital solutions together around your business goals.",
   },
   "our-work": {
     title: "Our Work", label: "Portfolio", heading: "Our", emphasis: "Work",
@@ -95,7 +96,7 @@ export default async function SectionPage({ params }: PageProps) {
             </div>
           </section>
         </div>
-        {section === "services" && <><Services /><WhyShortForm /><Process /></>}
+        {section === "services" && <><Services /><WhyShortForm /><Process /><Testimonials /></>}
         {section === "our-work" && <ClientWork />}
         {section === "about" && <><WhatWeDo /><WhoItsFor /></>}
         {section === "team" && (

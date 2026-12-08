@@ -1,20 +1,36 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, BriefcaseBusiness, GraduationCap, HeartPulse, Plane, School } from "lucide-react";
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, GraduationCap, HeartPulse, Pause, Plane, Play, School } from "lucide-react";
 import Image from "next/image";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./ClientWork.module.css";
 
 const clients = [
-  { name: "Nizamia Public School", industry: "Education", icon: School, image: "school.webp", logo: "nizamia.webp" },
-  { name: "Inspirit Solutions", industry: "Education", icon: BriefcaseBusiness, image: "inspirit.webp", logo: null },
-  { name: "Rewaq Hospital", industry: "Healthcare", icon: HeartPulse, image: "hospital.webp", logo: null },
-  { name: "Godzone Foreign Studies", industry: "Education", icon: GraduationCap, image: null, logo: "godzone.webp" },
-  { name: "Akhurath Aviation", industry: "Aviation", icon: Plane, image: null, logo: "akhurath (1).webp" },
+  { name: "Nizamia Public School", industry: "Education", icon: School, image: "school.webp" },
+  { name: "Inspirit Solutions", industry: "Education", icon: BriefcaseBusiness, image: "inspirit.webp" },
+  { name: "Rewaq Hospital", industry: "Healthcare", icon: HeartPulse, image: "hospital.webp" },
+  { name: "Godzone Foreign Studies", industry: "Education", icon: GraduationCap, image: null },
+  { name: "Akhurath Aviation", industry: "Aviation", icon: Plane, image: null },
+];
+
+const logos = [
+  { name: "GVS Cargo & Logistics", file: "logo-1.png", width: 662, height: 377, tone: "slate" },
+  { name: "Kerala Transport", file: "logo-2.png", width: 2172, height: 724, scale: 1.08 },
+  { name: "Global Vision Solutions", file: "logo-3.png", width: 1916, height: 821, scale: 1.08 },
+  { name: "Saffary", file: "logo-4.jpeg", width: 1280, height: 426 },
+  { name: "Shaheen Express", file: "logo-5.png", width: 1920, height: 987, tone: "dark", scale: 1.17 },
+  { name: "Al Shaheen Manpower", file: "logo-6.jpg", width: 492, height: 359 },
+  { name: "Company logo with a double-F monogram", file: "logo-7.png", width: 1386, height: 1135, scale: 1.24 },
+  { name: "Hero", file: "logo-8.png", width: 2172, height: 724, scale: 1.08 },
+  { name: "Akhurath Aviation", file: "logo-9.png", width: 2000, height: 2000, scale: 1.18 },
+  { name: "Godzone Foreign Studies", file: "logo-10.webp", width: 480, height: 480, scale: 2.9 },
+  { name: "Nizamia Public School", file: "logo-11.png", width: 2000, height: 2000, scale: 2.55 },
+  { name: "Rewaq Hospital", file: "logo-12.png", width: 2000, height: 2000, tone: "dark", scale: 3.05 },
 ];
 
 export default function ClientWork() {
   const track = useRef<HTMLUListElement>(null);
+  const [logosPaused, setLogosPaused] = useState(false);
 
   useLayoutEffect(() => {
     const list = track.current;
@@ -89,21 +105,42 @@ export default function ClientWork() {
           </div>
         </div>
 
-        <div id="clients" className={styles.clients}>
-          <p className={styles.eyebrow}>Trusted By</p>
-          <h2>Brands That Believe <span>in Us</span></h2>
-          <ul className={styles.clientList}>
-            {clients.map(({ name, logo }) => (
-              <li key={name}>
-                {logo ? (
-                  <div className={styles.logoTile}>
-                    <Image src={`/images/logo/${encodeURIComponent(logo)}`} alt={name} width={160} height={160} unoptimized />
-                  </div>
-                ) : name}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <section id="clients" className={styles.clients} aria-labelledby="clients-title">
+          <div className={styles.clientsHeader}>
+            <h2 id="clients-title">Our <span>Clients</span></h2>
+            {/* <button
+              type="button"
+              className={styles.marqueeToggle}
+              aria-label={logosPaused ? "Play logo marquee" : "Pause logo marquee"}
+              aria-controls="client-logo-marquee"
+              onClick={() => setLogosPaused((paused) => !paused)}
+            >
+              {logosPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+              {logosPaused ? "Play" : "Pause"}
+            </button> */}
+          </div>
+          <div id="client-logo-marquee" className={styles.marquee}>
+            <div className={styles.logoTrack} data-paused={logosPaused}>
+              {[false, true].map((copy) => (
+                <ul key={copy ? "copy" : "original"} className={styles.logoList} role="list" aria-hidden={copy || undefined}>
+                  {logos.map(({ file, name, width, height, tone, scale }) => (
+                    <li key={file} className={styles.logoTile} data-tone={tone}>
+                      <Image
+                        src={`/images/logo/${file}`}
+                        alt={copy ? "" : name}
+                        width={width}
+                        height={height}
+                        unoptimized
+                        className={styles.logoImage}
+                        style={{ scale }}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   );

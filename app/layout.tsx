@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://globalstudiomedia.com"),
 
   title: {
-    default: "Global Studio Media | Media, Marketing & Production in Trivandrum",
+    default: "Global Studio Media | Integrated Marketing Communication in Trivandrum",
     template: "%s | Global Studio Media",
   },
 
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 
   keywords: [
     "Global Studio Media",
+    "integrated marketing communication",
     "media production",
     "film production",
     "advertising",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Global Studio Media",
     description:
-      "A media, marketing and production partner for brands and founders in Trivandrum, Kerala.",
+      "Integrated marketing communication for brands and founders in Trivandrum, Kerala.",
     url: "https://globalstudiomedia.com",
     siteName: "Global Studio Media",
     images: [

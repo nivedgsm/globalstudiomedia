@@ -1,0 +1,121 @@
+.section {
+  --accent: #b72524;
+  background: #0a0a0a;
+  color: #fff;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  padding: clamp(3.75rem, 8vw, 7.5rem) clamp(1.25rem, 5vw, 4.5rem);
+  font-family: "Red Hat Display", var(--font-geist-sans), Arial, sans-serif;
+}
+
+.inner {
+  max-width: 75rem;
+  margin-inline: auto;
+}
+
+.inner h2 {
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.inner h2 span { color: var(--accent); }
+
+.preview {
+  margin-top: 0.85rem;
+  color: #bbb;
+}
+
+.track {
+  --columns: 3;
+  --gap: 1px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  gap: var(--gap);
+  margin-block-start: clamp(1.5rem, 4vw, 2.75rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 0.75rem;
+  background: #252525;
+}
+
+.track::-webkit-scrollbar { display: none; }
+.track > li { scroll-snap-align: start; min-width: 0; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-top: 2px solid transparent;
+  background: #101010;
+}
+
+.card:hover, .track > :first-child .card {
+  border-top-color: var(--accent);
+  background: #151313;
+}
+
+.service {
+  color: #ff787b;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card blockquote {
+  max-width: 55ch;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.quoteIcon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(183 37 36 / 60%);
+  border-radius: 0.4rem;
+  background: rgb(183 37 36 / 8%);
+  color: #f36666;
+}
+
+.card figcaption {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  color: #bbb;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.controls { display: flex; justify-content: flex-end; gap: 0.55rem; margin-top: 0.85rem; }
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.controls button:hover { background: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 900px) {
+  .track { --columns: 2; }
+}
+
+@media (max-width: 560px) {
+  .track { grid-auto-columns: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { scroll-behavior: auto; }
+}

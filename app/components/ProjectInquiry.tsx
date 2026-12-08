@@ -6,6 +6,7 @@ import styles from "./ProjectInquiry.module.css";
 import { gsmWhatsAppLink } from "./whatsapp";
 
 const services = [
+  "Integrated Marketing Communication (IMC)",
   "Content Production",
   "Social Media Management",
   "Web Development & Digital Solutions",

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { gsmWhatsAppLink } from "./whatsapp";
 
 const WHATSAPP_URL = gsmWhatsAppLink("Hi GSM, I’d like to discuss a project.");
@@ -202,7 +203,7 @@ export default function FooterCTA() {
                 </div>
               </a>
               <p className="brand-desc">
-                A media, marketing and production partner for brands and founders in Trivandrum, Kerala.
+                An integrated marketing communication partner for brands and founders in Trivandrum, Kerala.
               </p>
               <div className="socials">
                 <a href="https://instagram.com/globalstudiomedia" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="Instagram">
@@ -250,6 +251,7 @@ export default function FooterCTA() {
             <div className="footer-col">
               <p className="col-heading">Services</p>
               <ul className="col-links">
+                <li><Link href="/services/#imc">Integrated Marketing Communication (IMC)</Link></li>
                 <li><a href="/services/">Content Production</a></li>
                 <li><a href="/services/">Social Media Management</a></li>
                 <li><a href="/services/">Web & Digital Solutions</a></li>

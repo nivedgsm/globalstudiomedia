@@ -65,10 +65,91 @@
 .controls button:hover { background: var(--gsm-red); border-color: var(--gsm-red); }
 .section :focus-visible { outline: 2px solid var(--gsm-red); outline-offset: 3px; }
 
-.clients { margin-top: clamp(3rem, 6vw, 5.5rem); padding-top: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid rgb(255 255 255 / 12%); text-align: center; }
-.clients h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
-.clientList { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.75rem; }
-.clientList li { display: grid; place-items: center; flex: 1 1 11rem; max-width: 16rem; min-height: 4.5rem; padding: 0.75rem; border: 1px solid rgb(255 255 255 / 13%); color: rgb(255 255 255 / 85%); font-size: 0.95rem; font-weight: 750; }
+.clients {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.clientsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.clients h2 { margin-top: 0; font-size: clamp(1.75rem, 3vw, 2.75rem); }
+
+.marqueeToggle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 5.25rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.marqueeToggle:hover { border-color: var(--gsm-red); }
+
+.marquee {
+  --logo-gap: clamp(0.55rem, 1.2vw, 1rem);
+  --edge-fade: clamp(0.45rem, 2.2vw, 2rem);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 var(--edge-fade), #000 calc(100% - var(--edge-fade)), transparent);
+}
+
+.logoTrack {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee 48s linear infinite;
+}
+.logoTrack[data-paused="true"] { animation-play-state: paused; }
+
+@keyframes logo-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.logoList {
+  display: flex;
+  flex: none;
+  gap: var(--logo-gap);
+  padding-inline-end: var(--logo-gap);
+}
+
+.logoTile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: clamp(9.5rem, 16vw, 12.5rem);
+  height: clamp(5rem, 8vw, 6.5rem);
+  padding: clamp(0.75rem, 1.6vw, 1.15rem);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 0.6rem;
+  background: #f4f4f4;
+}
+.logoTile[data-tone="dark"] { background: #181b20; }
+.logoTile[data-tone="slate"] { background: #7a8597; }
+
+.logoImage {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: contain;
+}
+
+@media (hover: hover) {
+  .marquee:hover .logoTrack { animation-play-state: paused; }
+}
 
 @media (max-width: 900px) {
   .work { grid-template-columns: minmax(0, 1fr); }
@@ -84,16 +165,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .track { scroll-behavior: auto; }
+  .marqueeToggle { display: none; }
+  .marquee { mask-image: none; }
+  .logoTrack { width: 100%; animation: none; }
+  .logoList {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    padding-inline-end: 0;
+  }
+  .logoList[aria-hidden="true"] { display: none; }
+  .logoTile { width: 100%; }
 }
-
-.logoTile {
-  display: grid;
-  place-items: center;
-  width: min(100%, 10rem);
-  height: 5.25rem;
-  overflow: hidden;
-  border-radius: 0.25rem;
-  background: transparent;
-}
-.logoTile img { width: 100%; height: 5.25rem; object-fit: cover; }
-.logoTile img[src*="akhurath"] { object-fit: contain; }

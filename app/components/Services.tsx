@@ -77,6 +77,7 @@
 
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const creations = [
@@ -213,6 +214,75 @@ export default function WhatWeCreate() {
           max-width: 300px;
           line-height: 1.7;
           text-align: right;
+        }
+
+        .wwc-featured {
+          margin-bottom: 48px;
+          padding: clamp(22px, 4.2vw, 52px);
+          border: 1px solid #2b2b2b;
+          border-radius: 18px;
+          background: radial-gradient(ellipse at 20% 0%, #141414, transparent 70%), #0b0b0b;
+        }
+
+        .wwc-featured-label {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: clamp(18px, 2.1vw, 26px);
+          color: #ff5458;
+          font-family: 'Red Hat Text', sans-serif;
+          font-size: clamp(11px, 1.3vw, 17px);
+          font-weight: 500;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+        }
+        .wwc-featured-label::before {
+          content: '';
+          flex: 0 0 auto;
+          width: 0.55em;
+          height: 0.55em;
+          border-radius: 50%;
+          background: currentColor;
+        }
+
+        .wwc-featured-title {
+          color: #ebebeb;
+          font-size: clamp(26px, 4.4vw, 54px);
+          font-weight: 900;
+          letter-spacing: -0.04em;
+          line-height: 1.04;
+          overflow-wrap: anywhere;
+        }
+        .wwc-featured-title span { display: block; }
+
+        .wwc-featured-description {
+          max-width: 58ch;
+          margin-block: clamp(20px, 3vw, 30px) clamp(22px, 4vw, 40px);
+          color: #b3b3b3;
+          font-family: 'Red Hat Text', sans-serif;
+          font-size: clamp(15px, 1.6vw, 20px);
+          line-height: 1.5;
+        }
+
+        .wwc-featured-link {
+          display: inline-flex;
+          align-items: center;
+          gap: clamp(10px, 1.7vw, 20px);
+          border-bottom: 2px solid #e53238;
+          padding-block: 7px 10px;
+          color: #fff;
+          font-size: clamp(15px, 1.8vw, 22px);
+          font-weight: 700;
+          line-height: 1.2;
+        }
+        .wwc-featured-link svg { flex-shrink: 0; width: 1.15em; height: 1.15em; }
+        .wwc-featured-link:hover { color: #ff787b; }
+
+        .wwc-capabilities {
+          margin-bottom: 16px;
+          color: #fff;
+          font-size: clamp(20px, 2.5vw, 26px);
+          font-weight: 700;
         }
 
         /* ── GRID ── */
@@ -441,7 +511,7 @@ export default function WhatWeCreate() {
         }
       `}</style>
 
-      <section id="services" className="wwc-section" ref={sectionRef}>
+      <section id="services" className="wwc-section" ref={sectionRef} aria-labelledby="services-title">
         <div className="wwc-inner">
 
           {/* ── HEADER ── */}
@@ -451,15 +521,29 @@ export default function WhatWeCreate() {
                 <div className="eyebrow-line" />
                 <span className="eyebrow-text">Our Services</span>
               </div>
-              <h2 className="wwc-title">
+              <h2 id="services-title" className="wwc-title">
                 End-to-End <span>Marketing Solutions</span>
               </h2>
             </div>
             <p className="wwc-subtitle">
-              From strategy to execution, we offer a complete suite of integrated marketing communication services to build and grow your brand.
+              Start with a shared strategy, then choose the capabilities your campaign needs.
             </p>
           </div>
 
+          <article className="wwc-featured">
+            <p className="wwc-featured-label">Primary Service</p>
+            <h3 className="wwc-featured-title">
+              <span>Integrated Marketing</span>{" "}<span>Communication (IMC)</span>
+            </h3>
+            <p className="wwc-featured-description">
+              We develop one message for your audience and carry it through content, social media, paid campaigns, PR and digital experiences. We measure how the channels work together and use the results to plan what comes next.
+            </p>
+            <a href="#imc" className="wwc-featured-link">
+              See How IMC Works <ArrowUpRight strokeWidth={1.5} aria-hidden="true" />
+            </a>
+          </article>
+
+          <h3 className="wwc-capabilities">Supporting Services</h3>
           {/* ── GRID ── */}
           <div className="wwc-grid">
             {creations.map((c, i) => (
@@ -472,7 +556,7 @@ export default function WhatWeCreate() {
                 <span className="card-ghost">{c.num}</span>
 
                 <p className="card-tag">{c.tag}</p>
-                <h3 className="card-title">{c.title}</h3>
+                <h4 className="card-title">{c.title}</h4>
                 <p className="card-desc">{c.desc}</p>
 
                 <div className="card-metric">
