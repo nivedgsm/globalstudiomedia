@@ -68,10 +68,8 @@ const sampleTestimonials: Testimonial[] = [
 
 export default function Testimonials() {
   const trackRef = useRef<HTMLUListElement>(null);
-  const preview = process.env.NODE_ENV === "development" && clientTestimonials.length === 0;
+  const preview = clientTestimonials.length === 0;
   const testimonials = preview ? sampleTestimonials : clientTestimonials;
-
-  if (!testimonials.length) return null;
 
   function scrollTestimonials(direction: number) {
     const track = trackRef.current;
@@ -90,7 +88,7 @@ export default function Testimonials() {
     <section id="testimonials" className={styles.section} aria-labelledby="testimonials-title">
       <div className={styles.inner}>
         <h2 id="testimonials-title">Client <span>Testimonials</span></h2>
-        {preview && <p className={styles.preview}>Preview with fictional examples</p>}
+        {preview && <p className={styles.preview}>Fictional testimonial examples</p>}
         <ul id="testimonial-cards" ref={trackRef} className={styles.track} role="list" aria-label="Testimonial cards" tabIndex={0}>
           {testimonials.map(({ service, quote, attribution }) => (
             <li key={`${service}-${quote}`}>
