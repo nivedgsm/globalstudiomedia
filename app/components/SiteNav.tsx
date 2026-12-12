@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Fragment, useId, useRef, useState } from "react";
 import styles from "./Hero2.module.css";
 
 const navigation = [
@@ -30,30 +30,27 @@ export default function SiteNav({ current }: { current: string }) {
         toggle.current?.focus();
       }
     }}>
-      <Link href="/" className={styles.brand} aria-label="Global Studio Media home" onClick={closeMenu}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.webp" width={300} height={300} alt="" />
-        <span><strong>Global</strong><br />Studio Media<strong>.</strong></span>
-      </Link>
-      {current === "/" && (
-        <Link href="/" className={styles.heroBrand} aria-label="Global Studio Media home" onClick={closeMenu}>GSM</Link>
-      )}
+      <Link href="/" className={`${styles.heroBrand} ${styles.mobileBrand}`} aria-label="Global Studio Media home" onClick={closeMenu}>GSM</Link>
       <button ref={toggle} type="button" className={styles.menuToggle} aria-expanded={open} aria-controls={`${linksId} ${actionsId}`} onClick={() => setOpen(!open)}>
         {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
       </button>
       <ul className={styles.links} id={linksId}>
-        {navigation.map(({ label, href }) => (
-          <li key={href}><Link href={href} aria-current={current === href ? "page" : undefined} onClick={closeMenu}>{label}</Link></li>
+        {navigation.map(({ label, href }, index) => (
+          <Fragment key={href}>
+            {index === 3 && (
+              <li className={styles.desktopBrand}>
+                <Link href="/" className={styles.heroBrand} aria-label="Global Studio Media home" onClick={closeMenu}>GSM</Link>
+              </li>
+            )}
+            <li><Link href={href} aria-current={current === href ? "page" : undefined} onClick={closeMenu}>{label}</Link></li>
+          </Fragment>
         ))}
       </ul>
       <div className={styles.navActions} id={actionsId}>
-        <Link href="/contact#project-inquiry" className={styles.contact} onClick={closeMenu}>
-          Get in Touch <ArrowRight size={14} aria-hidden="true" />
-        </Link>
         <a href={clientPortalUrl} className={styles.portal} onClick={closeMenu}>
           <span>Client Portal</span>
-          {current === "/" && <ArrowUpRight size={22} aria-hidden="true" />}
+          <ArrowUpRight size={22} aria-hidden="true" />
         </a>
       </div>
     </nav>

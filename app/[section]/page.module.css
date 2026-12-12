@@ -8,18 +8,10 @@
   font-family: "Red Hat Display", var(--font-geist-sans), Arial, sans-serif;
 }
 
-.header > nav {
-  max-width: var(--page-width);
-  margin-inline: auto;
-  gap: clamp(0.85rem, 2vw, 1.75rem);
-  padding: clamp(0.8rem, 1.5vw, 1.35rem) var(--page-gutter);
-  font-family: inherit;
+.header { padding: clamp(0.85rem, 1.5vw, 1.7rem); }
+@media (max-width: 760px) {
+  .header { padding: clamp(0.5rem, 2.5vw, 1.25rem); }
 }
-
-.header > nav > a:first-child { color: #fff; }
-.header img { width: clamp(3.25rem, 6vw, 5rem); }
-.header > nav > ul { column-gap: clamp(0.85rem, 2.15vw, 1.9rem); }
-.header > nav > div > a:first-child { color: #fff; }
 .grid {
   background-color: #080808;
   background-image:
