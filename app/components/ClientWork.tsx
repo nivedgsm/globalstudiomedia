@@ -28,7 +28,7 @@ const logos = [
   { name: "Rewaq Hospital", file: "logo-12.png", width: 2000, height: 2000, tone: "dark", scale: 3.05 },
 ];
 
-export default function ClientWork() {
+export default function ClientWork({ showGallery = true }: { showGallery?: boolean }) {
   const track = useRef<HTMLUListElement>(null);
   const [logosPaused, setLogosPaused] = useState(false);
 
@@ -54,7 +54,7 @@ export default function ClientWork() {
 
     list.addEventListener("scrollend", loopAtBoundary);
     return () => list.removeEventListener("scrollend", loopAtBoundary);
-  }, []);
+  }, [showGallery]);
 
   function scrollProjects(direction: number) {
     const list = track.current;
@@ -71,9 +71,9 @@ export default function ClientWork() {
   }
 
   return (
-    <section id="our-work" className={styles.section} aria-labelledby="work-title">
+    <section id="our-work" className={styles.section} aria-labelledby={showGallery ? "work-title" : "clients-title"}>
       <div className={styles.inner}>
-        <div className={styles.work}>
+        {showGallery && <div className={styles.work}>
           <div>
             <p className={styles.eyebrow}>Our Work</p>
             <h2 id="work-title">Ideas in <span>Action</span></h2>
@@ -103,7 +103,7 @@ export default function ClientWork() {
               <button type="button" aria-label="Scroll to next clients" aria-controls="work-cards" onClick={() => scrollProjects(1)}><ArrowRight size={18} aria-hidden="true" /></button>
             </div>
           </div>
-        </div>
+        </div>}
 
         <section id="clients" className={styles.clients} aria-labelledby="clients-title">
           <div className={styles.clientsHeader}>

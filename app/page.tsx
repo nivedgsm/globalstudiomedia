@@ -5,6 +5,7 @@ import Services from "./components/Services";
 import WhyShortForm from "./components/WhyShortForm";
 import Process from "./components/Process";
 import WhoItsFor from "./components/WhoItsFor";
+import ClientWork from "./components/ClientWork";
 // import CTA from "./components/CTA";
 import Testimonials from "./components/Testimonials";
 import Footer from "./components/Footer";
@@ -23,6 +24,7 @@ export default function Home() {
       <WhatWeDo />
       <Process />
       <WhoItsFor />
+      <ClientWork showGallery={false} />
       <Testimonials />
       {/* <CTA /> */}
       <Footer />
