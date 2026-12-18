@@ -219,23 +219,6 @@ export default function FooterCTA() {
                     <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
                   </svg>
                 </a>
-                <a href="https://linkedin.com/company/globalstudiomedia" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="LinkedIn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="3"/>
-                    <path d="M7 10v7M7 7v.5"/><path d="M11 17v-4c0-1.5 1-2 2-2s2 .5 2 2v4"/><path d="M11 10v7"/>
-                  </svg>
-                </a>
-                <a href="https://tiktok.com/@globalstudiomedia" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="TikTok">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
-                  </svg>
-                </a>
-                <a href="https://youtube.com/@globalstudiomedia" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="YouTube">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="5" width="20" height="14" rx="4"/>
-                    <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/>
-                  </svg>
-                </a>
               </div>
             </div>
 
@@ -285,9 +268,9 @@ export default function FooterCTA() {
               </div>
               <div className="contact-item">
                 <span className="contact-label">Phone</span>
-                <a href="tel:+917559974470" className="contact-link">
+                <a href="tel:+919074173571" className="contact-link">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
-                  +91 7559974470
+                  90741 73571
                 </a>
               </div>
               <div className="contact-item">
@@ -299,6 +282,16 @@ export default function FooterCTA() {
                     <path d="M8 12c0 2.2 1.8 4 4 4 .7 0 1.4-.2 2-.5l2.5.5-.5-2.5c.3-.6.5-1.3.5-2a4 4 0 0 0-4-4"/>
                   </svg>
                   Message on WhatsApp
+                </a>
+              </div>
+              <div className="contact-item">
+                <span className="contact-label">Google</span>
+                <a href="https://share.google/uhIVZ4NxkvvY4bZVB" target="_blank" rel="noopener noreferrer" className="contact-link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M13 5h6v6M19 5l-9 9" />
+                    <path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
+                  </svg>
+                  Find us on Google
                 </a>
               </div>
             </div>
